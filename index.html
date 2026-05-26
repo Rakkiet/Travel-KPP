@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กำแพงเพชร — คู่มือท่องเที่ยว</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Playfair+Display:wght@700;900&family=Noto+Serif+Thai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #1A1208;
+    --brown: #3D2B1F;
+    --sand: #F5ECD7;
+    --green: #2D5016;
+    --green-light: #4A7C23;
+    --stone: #8B7355;
+    --white: #FDFAF4;
+    --shadow: rgba(26,18,8,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--dark);
+    color: var(--sand);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #0e0a04 0%, #1e1206 40%, #2a1a08 100%);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(45,80,22,0.2) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 60% at 80% 70%, rgba(45,80,22,0.15) 0%, transparent 50%);
+  }
+
+  /* animated particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float-up linear infinite;
+  }
+
+  @keyframes float-up {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    text-shadow: 0 0 60px rgba(201,168,76,0.4), 0 4px 20px var(--shadow);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    animation: fade-in-up 1s ease forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--stone);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    animation: fade-in-up 1s ease 0.2s both;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    margin: 1.5rem auto 0;
+    font-size: 1.05rem;
+    color: rgba(245,236,215,0.7);
+    line-height: 1.7;
+    animation: fade-in-up 1s ease 0.4s both;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--stone);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    animation: fade-in-up 1s ease 0.8s both;
+  }
+  .scroll-hint .arrow {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse-down 1.5s ease infinite;
+  }
+  @keyframes pulse-down { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* NAV TABS */
+  .nav {
+    position: sticky;
+    top: 0; z-index: 100;
+    background: rgba(26,18,8,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav-btn {
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    color: var(--stone);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+  .nav-btn:hover { color: var(--gold-light); }
+  .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 3rem 1rem 4rem; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; animation: fade-in 0.4s ease; }
+  @keyframes fade-in { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 2rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: linear-gradient(145deg, rgba(61,43,31,0.6), rgba(26,18,8,0.8));
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .card-header {
+    display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;
+  }
+  .card-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold), var(--brown));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .card-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.3rem; color: var(--gold-light); font-weight: 700;
+  }
+  .card-subtitle { font-size: 0.85rem; color: var(--stone); margin-top: 0.2rem; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .badge-gold { background: rgba(201,168,76,0.2); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+  .badge-green { background: rgba(74,124,35,0.2); color: #7EC840; border: 1px solid rgba(74,124,35,0.3); }
+  .badge-blue  { background: rgba(30,100,180,0.2); color: #6BAAFF; border: 1px solid rgba(30,100,180,0.3); }
+
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;
+    margin-top: 1rem;
+  }
+  .info-item { text-align: center; }
+  .info-value { font-size: 1.4rem; font-weight: 700; color: var(--gold-light); }
+  .info-label { font-size: 0.8rem; color: var(--stone); }
+
+  /* ROUTE PLANNER */
+  .route-controls {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  @media(max-width:500px){ .route-controls{ grid-template-columns:1fr; } }
+
+  label { display: block; font-size: 0.85rem; color: var(--stone); margin-bottom: 0.4rem; }
+  select, input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: rgba(61,43,31,0.6);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    color: var(--sand);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  select:focus, input:focus { border-color: var(--gold); }
+  select option { background: var(--dark); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--gold), #A07830);
+    border: none; border-radius: 12px;
+    color: var(--dark);
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 1.05rem; font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0.6rem; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), var(--green), var(--gold));
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 1.5rem;
+    animation: slide-in 0.5s ease both;
+  }
+  .timeline-item:nth-child(1){animation-delay:0.1s}
+  .timeline-item:nth-child(2){animation-delay:0.2s}
+  .timeline-item:nth-child(3){animation-delay:0.3s}
+  .timeline-item:nth-child(4){animation-delay:0.4s}
+  .timeline-item:nth-child(5){animation-delay:0.5s}
+
+  @keyframes slide-in {
+    from{opacity:0;transform:translateX(-20px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+
+  .timeline-dot {
+    position: absolute; left: -2rem; top: 0.3rem;
+    width: 1.2rem; height: 1.2rem; border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem;
+  }
+  .timeline-dot.stop { border-color: #6BAAFF; }
+  .timeline-dot.dest { background: var(--gold); }
+
+  .timeline-content {
+    background: rgba(61,43,31,0.4);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px; padding: 1rem 1.2rem;
+  }
+  .timeline-time { font-size: 0.8rem; color: var(--gold); font-weight: 600; margin-bottom: 0.3rem; }
+  .timeline-place { font-size: 1rem; color: var(--sand); font-weight: 600; }
+  .timeline-detail { font-size: 0.85rem; color: var(--stone); margin-top: 0.3rem; line-height: 1.5; }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 14px; padding: 1.2rem;
+    margin-bottom: 1.5rem; text-align: center;
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--gold-light); }
+  .stat-lbl { font-size: 0.75rem; color: var(--stone); }
+
+  /* TIP BOX */
+  .tip-box {
+    background: rgba(45,80,22,0.2);
+    border-left: 3px solid var(--green-light);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-top: 1rem;
+    font-size: 0.9rem; color: rgba(245,236,215,0.8); line-height: 1.6;
+  }
+  .tip-box strong { color: #7EC840; }
+
+  /* MAP EMBED */
+  .map-container {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+    margin-top: 1rem;
+  }
+  .map-container iframe { display: block; width: 100%; height: 320px; border: none; }
+
+  /* GALLERY GRID */
+  .gallery {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem;
+  }
+  @media(max-width:500px){.gallery{grid-template-columns:1fr 1fr;}}
+  .gallery-item {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease; }
+  .gallery-item:hover img { transform:scale(1.08); }
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.8), transparent);
+    display: flex; align-items: flex-end; padding: 0.7rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .overlay { opacity: 1; }
+  .overlay-text { font-size: 0.8rem; color: var(--gold-light); }
+
+  /* HIGHLIGHT */
+  .highlight-strip {
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(61,43,31,0.3));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .highlight-icon { font-size: 2rem; flex-shrink: 0; }
+  .highlight-text { font-size: 0.95rem; line-height: 1.6; }
+
+  /* Rating stars */
+  .stars { color: var(--gold); font-size: 0.9rem; margin-top: 0.2rem; }
+
+  .badge-pink { background: rgba(220,80,120,0.2); color: #FF80AA; border: 1px solid rgba(220,80,120,0.3); }
+
+  .season-btn {
+    padding: 0.4rem 0.9rem;
+    background: rgba(61,43,31,0.5);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    color: var(--stone);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .season-btn:hover { color: var(--gold-light); border-color: rgba(201,168,76,0.4); }
+  .season-btn.active {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .food-card.hidden { display: none; }
+
+
+
+  /* responsive */
+  @media(max-width:600px){
+    .stats-row{ grid-template-columns:1fr 1fr; }
+    .gallery{ grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <!-- particles generated by JS -->
+  <div style="position:relative;z-index:2">
+    <div class="hero-subtitle">มรดกโลก · ธรรมชาติงดงาม</div>
+    <h1 class="hero-title">กำแพงเพชร</h1>
+    <p class="hero-desc">สัมผัสมนต์เสน่ห์เมืองโบราณที่ยังคงความงดงาม สู่ผืนป่าและน้ำตกอันบริสุทธิ์ — คู่มือท่องเที่ยวอัจฉริยะที่จะพาคุณเดินทางอย่างคุ้มค่าที่สุด</p>
+  </div>
+  <div class="scroll-hint">
+    <span>เลื่อนลงเพื่อเริ่มต้น</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('attractions')">🏛️ สถานที่</button>
+  <button class="nav-btn" onclick="showSection('route')">🗺️ วางแผนเส้นทาง</button>
+  <button class="nav-btn" onclick="showSection('stops')">☕ จุดแวะพัก</button>
+  <button class="nav-btn" onclick="showSection('food')">🍜 อาหาร</button>
+  <button class="nav-btn" onclick="showSection('fruits')">🍈 ผลไม้</button>
+  <button class="nav-btn" onclick="showSection('cafes')">☕ คาเฟ่</button>
+  <button class="nav-btn" onclick="showSection('photo')">📸 จุดถ่ายรูป</button>
+  <button class="nav-btn" onclick="showSection('tips')">💡 เคล็ดลับ</button>
+</nav>
+
+<!-- ATTRACTIONS -->
+<section class="section active" id="attractions">
+  <h2 class="section-title">สถานที่ท่องเที่ยว</h2>
+  <div class="section-divider"></div>
+
+  <!-- KP Historical Park -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🏛️</div>
+      <div>
+        <div class="card-title">อุทยานประวัติศาสตร์กำแพงเพชร</div>
+        <div class="card-subtitle">Kamphaeng Phet Historical Park · มรดกโลก UNESCO</div>
+        <div class="stars">★★★★★ <span style="color:var(--stone);font-size:0.8rem">4.6 (1,728 รีวิว)</span></div>
+      </div>
+    </div>
+    <div style="margin-bottom:0.8rem">
+      <span class="badge badge-gold">🌍 UNESCO World Heritage</span>
+      <span class="badge badge-green">🚗 ขับรถชมได้</span>
+      <span class="badge badge-blue">📸 ถ่ายรูปสวย</span>
+    </div>
+    <p style="font-size:0.95rem;line-height:1.7;color:rgba(245,236,215,0.85)">
+      อุทยานประวัติศาสตร์ที่ครอบคลุมพื้นที่กว่า <strong style="color:var(--gold-light)">1,600 ไร่</strong> เต็มไปด้วยวิหาร พระพุทธรูป และกำแพงเมืองโบราณที่ยังคงความงดงาม เป็นหนึ่งในอุทยานประวัติศาสตร์ที่ไม่แออัดและคุ้มค่าที่สุดในไทย
+    </p>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-value">06:00</div><div class="info-label">เปิดทำการ</div></div>
+      <div class="info-item"><div class="info-value">18:00</div><div class="info-label">ปิดทำการ</div></div>
+      <div class="info-item"><div class="info-value">ทุกวัน</div><div class="info-label">เปิดให้บริการ</div></div>
+      <div class="info-item"><div class="info-value">3-4 ชม.</div><div class="info-label">เวลาแนะนำ</div></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 เคล็ดลับ:</strong> ใช้เส้นทางถนนเหลืองในอุทยานขับรถชมรอบโดยไม่ต้องเดิน หรือเช่าจักรยานสำหรับประสบการณ์ที่ดีขึ้น
+    </div>
+    <div class="map-container" style="margin-top:1.2rem">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.85!2d99.5182703!3d16.5080176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30de1708621897e5%3A0x17be804be6befa96!2sKamphaeng%20Phet%20Historical%20Park!5e0!3m2!1sen!2sth!4v1"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Khlong Lan -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🌊</div>
+      <div>
+        <div class="card-title">น้ำตกคลองลาน</div>
+        <div class="card-subtitle">Khlong Lan Waterfall · อุทยานแห่งชาติคลองลาน</div>
+        <div class="stars">★★★★★ <span style="color:var(--stone);font-size:0.8rem">4.8 (3,585 รีวิว)</span></div>
+      </div>
+    </div>
+    <div style="margin-bottom:0.8rem">
+      <span class="badge badge-green">🏊 ว่ายน้ำได้</span>
+      <span class="badge badge-blue">📸 ถ่ายรูปสวย</span>
+      <span class="badge badge-gold">🌿 ธรรมชาติ</span>
+    </div>
+    <p style="font-size:0.95rem;line-height:1.7;color:rgba(245,236,215,0.85)">
+      น้ำตกสวยงามที่ล้อมรอบด้วยป่าฝนเขียวชอุ่ม เส้นทางเดินสั้นและไม่ยากจนเกินไป เหมาะสำหรับทุกเพศทุกวัย น้ำตกมีความสูงโดดเด่นและมีละอองน้ำโปรยปรายตลอดทั้งปี
+    </p>
+    <div class="info-grid">
+      <div class="info-item"><div class="info-value">08:30</div><div class="info-label">เปิดทำการ</div></div>
+      <div class="info-item"><div class="info-value">16:30</div><div class="info-label">ปิดทำการ</div></div>
+      <div class="info-item"><div class="info-value">ทุกวัน</div><div class="info-label">เปิดให้บริการ</div></div>
+      <div class="info-item"><div class="info-value">2-3 ชม.</div><div class="info-label">เวลาแนะนำ</div></div>
+    </div>
+    <div class="tip-box">
+      <strong>💡 เคล็ดลับ:</strong> ช่วงฤดูฝน (พ.ค.–ต.ค.) น้ำตกจะมีปริมาณน้ำมากและสวยงามที่สุด หลีกเลี่ยงวันหยุดนักขัตฤกษ์เพื่อหลีกเลี่ยงความแออัด
+    </div>
+    <div class="map-container" style="margin-top:1.2rem">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7808.5!2d99.2746308!3d16.129623!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e0acb31a0509591%3A0x2b397a85eb004e4e!2sKhlong%20Lan%20Waterfall!5e0!3m2!1sen!2sth!4v1"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE PLANNER -->
+<section class="section" id="route">
+  <h2 class="section-title">วางแผนเส้นทางอัจฉริยะ</h2>
+  <div class="section-divider"></div>
+
+  <div class="card">
+    <div class="route-controls">
+      <div>
+        <label>📍 จุดเริ่มต้นของคุณ</label>
+        <select id="startCity">
+          <option value="bangkok">กรุงเทพฯ (~340 กม.)</option>
+          <option value="chiangmai">เชียงใหม่ (~280 กม.)</option>
+          <option value="phitsanulok">พิษณุโลก (~100 กม.)</option>
+          <option value="sukhothai">สุโขทัย (~80 กม.)</option>
+          <option value="tak">ตาก (~70 กม.)</option>
+          <option value="nakhonsawan">นครสวรรค์ (~100 กม.)</option>
+        </select>
+      </div>
+      <div>
+        <label>🚗 ยานพาหนะ</label>
+        <select id="vehicle">
+          <option value="car">รถยนต์ส่วนตัว</option>
+          <option value="bus">รถบัส/รถโดยสาร</option>
+          <option value="motorcycle">รถจักรยานยนต์</option>
+        </select>
+      </div>
+      <div>
+        <label>🌅 เวลาออกเดินทาง</label>
+        <input type="time" id="startTime" value="06:00">
+      </div>
+      <div>
+        <label>📋 รูปแบบการท่องเที่ยว</label>
+        <select id="tripType">
+          <option value="daytrip">ไปเช้าเย็นกลับ (1 วัน)</option>
+          <option value="overnight">ค้างคืน (2 วัน)</option>
+          <option value="historical">เน้นประวัติศาสตร์ก่อน</option>
+          <option value="nature">เน้นธรรมชาติก่อน</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calculateRoute()">🗺️ คำนวณเส้นทางที่ดีที่สุด</button>
+  </div>
+
+  <div class="result-box" id="routeResult">
+    <div class="stats-row" id="statsRow"></div>
+    <h3 style="color:var(--gold);margin-bottom:1rem;font-family:'Noto Serif Thai',serif">📍 แผนการเดินทางแนะนำ</h3>
+    <div class="timeline" id="timeline"></div>
+    <div class="card" id="routeTips" style="margin-top:0"></div>
+  </div>
+</section>
+
+<!-- STOPS -->
+<section class="section" id="stops">
+  <h2 class="section-title">จุดแวะพักแนะนำ</h2>
+  <div class="section-divider"></div>
+
+  <div class="highlight-strip">
+    <div class="highlight-icon">☕</div>
+    <div class="highlight-text">จุดแวะพักที่ดีช่วยให้การเดินทางสนุกยิ่งขึ้น ลดความเมื่อยล้า และยังได้ลิ้มลองอาหารและวัฒนธรรมท้องถิ่นด้วย</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🏯</div>
+      <div>
+        <div class="card-title">ตัวเมืองกำแพงเพชร</div>
+        <div class="card-subtitle">แวะก่อนเข้าอุทยาน · ระยะ 5 นาทีจากอุทยาน</div>
+        <div class="stars">⭐ จุดแวะหลัก</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">แวะซื้อน้ำ อาหาร และของฝาก ตลาดเช้าในเมืองมีอาหารพื้นเมืองที่อร่อยและราคาย่อมเยา</p>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🍜 อาหารเช้า</span>
+      <span class="badge badge-blue">🛒 ซื้อของ</span>
+      <span class="badge badge-green">⛽ เติมน้ำมัน</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">☕</div>
+      <div>
+        <div class="card-title">Whats Your Name Cafe & Eatery</div>
+        <div class="card-subtitle">ใกล้ตัวเมือง · เปิด 07:30 – 18:00</div>
+        <div class="stars">★★★★★ <span style="color:var(--stone);font-size:0.8rem">4.9 (291 รีวิว)</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">คาเฟ่คะแนนสูงสุดในกำแพงเพชร บรรยากาศดี อาหารหลากหลาย มีที่จอดรถสะดวก แวะพักก่อนหรือหลังเที่ยวอุทยานได้เลย</p>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">☕ กาแฟ</span>
+      <span class="badge badge-blue">🍽️ มื้อกลางวัน</span>
+      <span class="badge badge-green">📶 WiFi</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🌄</div>
+      <div>
+        <div class="card-title">โรงนาคาเฟ่ กำแพงเพชร</div>
+        <div class="card-subtitle">บรรยากาศทุ่งนา · เปิด 09:30 – 21:00</div>
+        <div class="stars">★★★★☆ <span style="color:var(--stone);font-size:0.8rem">4.4 (290 รีวิว)</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ร้านบ้านขาวกลางทุ่งนา มีทั้งโซนในและนอกอาคาร อาหารหลากหลาย เหมาะสำหรับแวะพักมื้อเย็นหลังเที่ยวทั้งวัน</p>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🌅 วิวสวย</span>
+      <span class="badge badge-blue">🎵 ดนตรีสด</span>
+      <span class="badge badge-green">📸 ถ่ายรูป</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🛖</div>
+      <div>
+        <div class="card-title">ตลาดริมน้ำปิง</div>
+        <div class="card-subtitle">ตลาดท้องถิ่น · เปิดเฉพาะเช้า</div>
+        <div class="stars">⭐ แนะนำพิเศษ</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ตลาดริมแม่น้ำปิงที่มีอาหารพื้นเมือง ของฝาก และบรรยากาศชุมชนดั้งเดิม เหมาะสำหรับแวะในช่วงเช้า</p>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🎁 ของฝาก</span>
+      <span class="badge badge-green">🥘 อาหารท้องถิ่น</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section class="section" id="food">
+  <h2 class="section-title">อาหารท้องถิ่น & เมนูประจำฤดู</h2>
+  <div class="section-divider"></div>
+
+  <div class="highlight-strip">
+    <div class="highlight-icon">👨‍👩‍👧‍👦</div>
+    <div class="highlight-text"><strong style="color:var(--gold-light)">เหมาะสำหรับครอบครัว:</strong> ทุกเมนูด้านล่างเป็นอาหารรสไม่จัด เด็กทานได้ และหาซื้อง่ายในตัวเมืองกำแพงเพชร</div>
+  </div>
+
+  <!-- Season Filter -->
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center">
+    <span style="color:var(--stone);font-size:0.85rem;margin-right:0.3rem">กรองตามฤดู:</span>
+    <button class="season-btn active" onclick="filterSeason('all',this)">🗓️ ทุกฤดู</button>
+    <button class="season-btn" onclick="filterSeason('cool',this)">❄️ หนาว (พ.ย.–ก.พ.)</button>
+    <button class="season-btn" onclick="filterSeason('hot',this)">☀️ ร้อน (มี.ค.–พ.ค.)</button>
+    <button class="season-btn" onclick="filterSeason('rain',this)">🌧️ ฝน (มิ.ย.–ต.ค.)</button>
+  </div>
+
+  <div class="food-card card" data-season="all">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#8B4513,#3D2B1F)">🍜</div>
+      <div>
+        <div class="card-title">แกงไก่บ้านกำแพงเพชร</div>
+        <div class="card-subtitle">อาหารพื้นเมืองประจำจังหวัด · ทุกฤดู</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">แกงไก่รสกลมกล่อม ใส่มะเขือพวง ใบมะกรูด กลิ่นหอม รสไม่จัด เด็กและผู้ใหญ่ทานได้ มักเสิร์ฟพร้อมข้าวสวยร้อน ๆ หาได้ตามร้านข้าวแกงทั่วเมือง</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-gold">🗓️ ทุกฤดู</span>
+      <span class="badge badge-green">👶 เด็กทานได้</span>
+      <span class="badge badge-blue">💰 30–50 บ.</span>
+    </div>
+  </div>
+
+  <div class="food-card card" data-season="cool">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#4A90D9,#1A3A6B)">🍲</div>
+      <div>
+        <div class="card-title">ข้าวต้มมัดใบตอง</div>
+        <div class="card-subtitle">ขนมพื้นเมือง · ฤดูหนาว</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ข้าวเหนียวห่อใบตองไส้กล้วยหรือถั่ว หาได้ตามตลาดเช้าช่วงเดือนพฤศจิกายน–กุมภาพันธ์ กลิ่นหอมจากการนึ่ง เด็กชอบมากเพราะรสหวานนุ่ม</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-blue">❄️ พ.ย.–ก.พ.</span>
+      <span class="badge badge-green">👶 เด็กชอบ</span>
+      <span class="badge badge-gold">💰 5–15 บ./ชิ้น</span>
+    </div>
+  </div>
+
+  <div class="food-card card" data-season="rain">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#2D7A3A,#1A4A22)">🌿</div>
+      <div>
+        <div class="card-title">ต้มยำเห็ดป่าฤดูฝน</div>
+        <div class="card-subtitle">เมนูตามฤดูกาล · ฤดูฝน</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ช่วงฝนตก เห็ดป่าจากเขาคลองลานออกดกมาก ชาวบ้านนำมาทำต้มยำรสจัดจ้านหรือผัดน้ำมันหอย หาได้เฉพาะร้านอาหารท้องถิ่นช่วงหน้าฝน (มิ.ย.–ต.ค.) เด็กแนะนำสั่งแบบรสอ่อน</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-blue">🌧️ มิ.ย.–ต.ค.</span>
+      <span class="badge badge-gold">⚡ หายาก</span>
+      <span class="badge badge-green">💰 60–120 บ.</span>
+    </div>
+  </div>
+
+  <div class="food-card card" data-season="hot">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#E87040,#8B2500)">🥭</div>
+      <div>
+        <div class="card-title">ข้าวเหนียวมะม่วง</div>
+        <div class="card-subtitle">ของหวานประจำฤดูร้อน</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">กำแพงเพชรมีมะม่วงหลากหลายพันธุ์ ช่วงมีนาคม–พฤษภาคม มะม่วงสุกหวานหอม ข้าวเหนียวมะม่วงกะทิสดราคาถูกกว่ากรุงเทพฯ มาก หาได้ทุกตลาดและร้านขนม เด็ก ๆ ชอบมากเป็นพิเศษ</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-gold">☀️ มี.ค.–พ.ค.</span>
+      <span class="badge badge-green">👶 เด็กชอบมาก</span>
+      <span class="badge badge-blue">💰 30–60 บ.</span>
+    </div>
+  </div>
+
+  <div class="food-card card" data-season="all">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#C9A84C,#6B4C10)">🥘</div>
+      <div>
+        <div class="card-title">ลาบหมูคั่ว สไตล์กำแพงเพชร</div>
+        <div class="card-subtitle">อาหารเหนือล่าง · ทุกฤดู</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ลาบแบบเหนือล่างที่มีเอกลักษณ์ ใส่ข้าวคั่วหอม สมุนไพรสด รสชาติสมดุล ไม่เผ็ดจัดเหมือนลาบอีสาน เหมาะสำหรับครอบครัวที่ชอบอาหารรสกลาง สั่งพร้อมข้าวเหนียว</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-gold">🗓️ ทุกฤดู</span>
+      <span class="badge badge-blue">🌶️ ปรับรสได้</span>
+      <span class="badge badge-green">💰 50–80 บ.</span>
+    </div>
+  </div>
+
+  <div class="food-card card" data-season="cool">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#D4A017,#7A5800)">🫚</div>
+      <div>
+        <div class="card-title">กล้วยทอดกรอบตลาดเช้า</div>
+        <div class="card-subtitle">ของกินเล่นประจำตลาด · ฤดูหนาว–ร้อน</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">กล้วยน้ำว้าทอดแป้งกรอบ โรยงาขาว หอมมันอร่อย ราคาถูกมาก เด็กๆ ทานได้ทันทีไม่ต้องรอเย็น หาได้ตามตลาดเช้าและตลาดสด เป็นของฝากยอดนิยมด้วย</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-blue">❄️☀️ พ.ย.–พ.ค.</span>
+      <span class="badge badge-green">👶 เด็กชอบ</span>
+      <span class="badge badge-gold">💰 10–20 บ./ถุง</span>
+    </div>
+  </div>
+</section>
+
+<!-- FRUITS -->
+<section class="section" id="fruits">
+  <h2 class="section-title">ผลไม้ประจำถิ่น & ปฏิทินฤดูกาล</h2>
+  <div class="section-divider"></div>
+
+  <!-- Calendar visual -->
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="card-title" style="margin-bottom:1.2rem">📅 ปฏิทินผลไม้รายเดือน</div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:0.82rem;min-width:560px">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:0.5rem 0.3rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ผลไม้</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ม.ค.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ก.พ.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">มี.ค.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">เม.ย.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">พ.ค.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">มิ.ย.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ก.ค.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ส.ค.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ก.ย.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ต.ค.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">พ.ย.</th>
+            <th style="padding:0.4rem 0.2rem;color:var(--stone);font-weight:600;border-bottom:1px solid rgba(201,168,76,0.2)">ธ.ค.</th>
+          </tr>
+        </thead>
+        <tbody id="fruitCalBody"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:1rem;margin-top:0.8rem;font-size:0.78rem;flex-wrap:wrap">
+      <span>🟩 ฤดูกาล</span>
+      <span>⭐ ช่วงที่ดีที่สุด</span>
+      <span style="color:var(--stone)">— ไม่มี/หายาก</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#E8C010,#8B6800)">🥭</div>
+      <div>
+        <div class="card-title">มะม่วงกำแพงเพชร</div>
+        <div class="card-subtitle">ขึ้นชื่อที่สุด · มี.ค. – พ.ค.</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">กำแพงเพชรปลูกมะม่วงหลากหลายพันธุ์ ทั้ง <strong style="color:var(--gold-light)">น้ำดอกไม้, เขียวเสวย, มหาชนก</strong> ราคาถูกกว่ากรุงเทพฯ 3–5 เท่า ซื้อได้ตามสวนริมทาง ตลาด และรถพุ่มพวง เด็กๆ จะชอบมาก</p>
+    <div class="tip-box">
+      <strong>💡 ซื้อที่ไหน:</strong> ตลาดสดเทศบาล, ตลาดริมทางหลวง 101 ก่อนเข้าเมือง ราคา 30–80 บ./กก. แล้วแต่พันธุ์
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#E04040,#7A0000)">🍓</div>
+      <div>
+        <div class="card-title">กล้วยน้ำว้ากำแพงเพชร</div>
+        <div class="card-subtitle">ปลูกมากที่สุด · ทุกฤดู</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">กล้วยน้ำว้าปลูกได้ทั้งปี หวานหอม เนื้อแน่น นิยมนำมาทำกล้วยทอด กล้วยตาก กล้วยบวชชี สำหรับครอบครัวที่มีเด็กเล็ก กล้วยน้ำว้าสุกเป็นของว่างที่ปลอดภัยและหาง่ายที่สุด</p>
+    <div class="tip-box">
+      <strong>💡 ของฝากแนะนำ:</strong> กล้วยตากกำแพงเพชร รสหวานธรรมชาติ ไม่ใส่สารกันบูด บรรจุถุงซีลพร้อมพกพา ราคา 50–100 บ./ถุง
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#40A040,#1A5A1A)">🍈</div>
+      <div>
+        <div class="card-title">ฝรั่งกิมจู & ฝรั่งกรอบ</div>
+        <div class="card-subtitle">ผลไม้ขึ้นชื่อ · ต.ค. – ม.ค.</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ฝรั่งกิมจูเนื้อกรอบหวาน ลูกโต ปลูกมากในอำเภอเมือง ช่วงหน้าหนาวผลดกมากที่สุด เด็กชอบทานสด หรือจิ้มพริกเกลือ มีขายตามตลาดและหน้าสวนราคาถูกมาก</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-gold">❄️ ต.ค.–ม.ค.</span>
+      <span class="badge badge-green">👶 เด็กชอบ</span>
+      <span class="badge badge-blue">💰 20–40 บ./กก.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#9B4DCA,#4A007A)">🍇</div>
+      <div>
+        <div class="card-title">ลองกองสวนในอำเภอคลองลาน</div>
+        <div class="card-subtitle">ผลไม้ป่าเชิงเขา · ส.ค. – ต.ค.</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ระหว่างเดินทางไปน้ำตกคลองลาน จะพบแผงขายลองกองสวนสดริมทาง ช่วงเดือนสิงหาคม–ตุลาคม รสหวานอมเปรี้ยว เนื้อใส เหมาะสำหรับซื้อกินระหว่างทางทั้งครอบครัว</p>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+      <span class="badge badge-gold">🌧️ ส.ค.–ต.ค.</span>
+      <span class="badge badge-green">🛒 ริมทางหลวง</span>
+      <span class="badge badge-blue">💰 40–80 บ./กก.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CAFES -->
+<section class="section" id="cafes">
+  <h2 class="section-title">คาเฟ่ริมทาง & ร้านเด็ด</h2>
+  <div class="section-divider"></div>
+
+  <div class="highlight-strip">
+    <div class="highlight-icon">👶</div>
+    <div class="highlight-text">ทุกร้านที่แนะนำมี <strong style="color:var(--gold-light)">พื้นที่กว้าง + ที่จอดรถ</strong> เหมาะสำหรับครอบครัวที่มีเด็ก และเดินทางสะดวก</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#C9A84C,#5A3A10)">☕</div>
+      <div>
+        <div class="card-title">Whats Your Name Cafe & Eatery</div>
+        <div class="card-subtitle">ใจกลางเมือง · เปิด 07:30–18:00</div>
+        <div class="stars">★★★★★ <span style="color:var(--stone);font-size:0.8rem">4.9 (291 รีวิว)</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">คาเฟ่อันดับ 1 ของกำแพงเพชร บรรยากาศในร่มและกลางแจ้ง มีเมนูอาหาร ขนม และเครื่องดื่มหลากหลาย เหมาะสำหรับแวะพักหลังอุทยาน มีมุมนั่งเล่นสบายๆ สำหรับเด็กด้วย</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.8rem">
+      <div style="background:rgba(201,168,76,0.08);border-radius:8px;padding:0.6rem;font-size:0.82rem">
+        <div style="color:var(--gold);margin-bottom:0.2rem">☕ เมนูแนะนำ</div>
+        <div>กาแฟโบราณนม, เค้กชั้น, ครัวซองต์</div>
+      </div>
+      <div style="background:rgba(74,124,35,0.08);border-radius:8px;padding:0.6rem;font-size:0.82rem">
+        <div style="color:#7EC840;margin-bottom:0.2rem">👶 เด็กชอบ</div>
+        <div>โกโก้เย็น, ชานมไข่มุก, วาฟเฟิล</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">📶 WiFi</span>
+      <span class="badge badge-green">🅿️ ที่จอดรถ</span>
+      <span class="badge badge-blue">🧒 เด็กเล็กได้</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#4A7C23,#1A3A08)">🌿</div>
+      <div>
+        <div class="card-title">โรงนาคาเฟ่ กำแพงเพชร</div>
+        <div class="card-subtitle">บรรยากาศทุ่งนา · เปิด 09:30–21:00</div>
+        <div class="stars">★★★★☆ <span style="color:var(--stone);font-size:0.8rem">4.4 (290 รีวิว)</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ร้านบ้านขาวกลางทุ่งนาเขียวขจี มีพื้นที่กว้างขวาง เด็กๆ วิ่งเล่นได้อิสระ ตกเย็นมีดนตรีสด วิวพระอาทิตย์ตกสวยมาก เหมาะสำหรับมื้อเย็นครอบครัวก่อนกลับ</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.8rem">
+      <div style="background:rgba(201,168,76,0.08);border-radius:8px;padding:0.6rem;font-size:0.82rem">
+        <div style="color:var(--gold);margin-bottom:0.2rem">🍽️ เมนูแนะนำ</div>
+        <div>ปลานิลทอดกระเทียม, ผัดผักรวม, ต้มเลือดหมู</div>
+      </div>
+      <div style="background:rgba(74,124,35,0.08);border-radius:8px;padding:0.6rem;font-size:0.82rem">
+        <div style="color:#7EC840;margin-bottom:0.2rem">👶 เด็กชอบ</div>
+        <div>ข้าวผัด, ไก่ทอด, น้ำส้มคั้นสด</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🌅 วิวสวย</span>
+      <span class="badge badge-green">🅿️ ที่จอดรถเยอะ</span>
+      <span class="badge badge-blue">🎵 ดนตรีสด</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#8B4513,#3D1A00)">🏡</div>
+      <div>
+        <div class="card-title">ร้านกาแฟริมน้ำปิง</div>
+        <div class="card-subtitle">ริมแม่น้ำ · เปิด 08:00–17:00</div>
+        <div class="stars">★★★★☆ <span style="color:var(--stone);font-size:0.8rem">บรรยากาศดีมาก</span></div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">คาเฟ่บรรยากาศริมแม่น้ำปิง นั่งชมวิวน้ำสบายใจ เหมาะแวะช่วงเช้าหรือบ่ายก่อนขับรถกลับ เมนูกาแฟโบราณและเครื่องดื่มเย็น บรรยากาศผ่อนคลาย เด็กๆ ชอบดูน้ำไหล</p>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🌊 วิวริมน้ำ</span>
+      <span class="badge badge-green">📸 ถ่ายรูปสวย</span>
+      <span class="badge badge-blue">☕ กาแฟโบราณ</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#2D5016,#0A1F03)">🌲</div>
+      <div>
+        <div class="card-title">ร้านอาหารในอำเภอคลองลาน</div>
+        <div class="card-subtitle">ก่อน/หลังน้ำตก · เปิด 07:00–16:00</div>
+        <div class="stars">⭐ แวะก่อนน้ำตก</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ร้านอาหารบริเวณชุมชนอำเภอคลองลาน อาหารสดปรุงใหม่ ราคาถูก เหมาะแวะรับประทานก่อนหรือหลังเที่ยวน้ำตก แนะนำสั่งข้าวกระเพราไก่ไข่ดาว เมนูปลอดภัยสำหรับเด็ก</p>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🍳 อาหารสด</span>
+      <span class="badge badge-green">💰 ราคาถูก</span>
+      <span class="badge badge-blue">📍 ใกล้น้ำตก</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO SPOTS -->
+<section class="section" id="photo">
+  <h2 class="section-title">จุดถ่ายรูป Instagrammable</h2>
+  <div class="section-divider"></div>
+
+  <div class="highlight-strip">
+    <div class="highlight-icon">📸</div>
+    <div class="highlight-text">ทุกจุดเหมาะสำหรับ <strong style="color:var(--gold-light)">ถ่ายรูปครอบครัว</strong> เด็กๆ จะสนุกกับฉากหลังที่สวยและน่าตื่นตาตื่นใจ</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#C9A84C,#3D2B1F)">🏛️</div>
+      <div>
+        <div class="card-title">วัดพระแก้ว — เสาหินแถวยาว</div>
+        <div class="card-subtitle">ในอุทยานประวัติศาสตร์ · ช่วงเช้าแสงดีที่สุด</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">แถวเสาหินศิลาแลงสูงตระหง่านเรียงกันยาวหลายสิบต้น ให้ฉากหลังที่ยิ่งใหญ่อลังการ ถ่ายรูปช่วง 07:00–09:00 แสงทองอ่อนจะทำให้ภาพสวยงามมาก เด็กๆ จะดูน่ารักมากกับฉากหลังนี้</p>
+    <div class="photo-tips">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.6rem;margin-top:0.8rem">
+        <div style="text-align:center;background:rgba(201,168,76,0.08);border-radius:8px;padding:0.6rem">
+          <div style="font-size:1.2rem">🌅</div>
+          <div style="font-size:0.75rem;color:var(--gold)">เวลาที่ดี</div>
+          <div style="font-size:0.8rem">07:00–09:00</div>
+        </div>
+        <div style="text-align:center;background:rgba(201,168,76,0.08);border-radius:8px;padding:0.6rem">
+          <div style="font-size:1.2rem">📷</div>
+          <div style="font-size:0.75rem;color:var(--gold)">มุมแนะนำ</div>
+          <div style="font-size:0.8rem">Wide angle</div>
+        </div>
+        <div style="text-align:center;background:rgba(201,168,76,0.08);border-radius:8px;padding:0.6rem">
+          <div style="font-size:1.2rem">👨‍👩‍👧</div>
+          <div style="font-size:0.75rem;color:var(--gold)">สำหรับครอบครัว</div>
+          <div style="font-size:0.8rem">⭐ ดีมาก</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#4A90D9,#0A2A5A)">🌊</div>
+      <div>
+        <div class="card-title">น้ำตกคลองลาน — หน้าน้ำตกหลัก</div>
+        <div class="card-subtitle">จุดไฮไลต์ · แสงดีตลอดวัน</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">น้ำตกสูงโดดเด่น ละอองน้ำสร้างบรรยากาศฝอยน้ำ ถ่ายรูปหน้าน้ำตกได้ทุกเวลา แต่ช่วงบ่ายแสงจะส่องเข้ามาทำให้ได้ภาพสีทองสวยงาม เด็กๆ จะยิ้มสุขในรูปทุกใบ</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.6rem;margin-top:0.8rem">
+      <div style="text-align:center;background:rgba(74,144,217,0.1);border-radius:8px;padding:0.6rem">
+        <div style="font-size:1.2rem">🕐</div>
+        <div style="font-size:0.75rem;color:#6BAAFF">เวลาที่ดี</div>
+        <div style="font-size:0.8rem">10:00–14:00</div>
+      </div>
+      <div style="text-align:center;background:rgba(74,144,217,0.1);border-radius:8px;padding:0.6rem">
+        <div style="font-size:1.2rem">💧</div>
+        <div style="font-size:0.75rem;color:#6BAAFF">เคล็ดลับ</div>
+        <div style="font-size:0.8rem">เตรียมถุงซิปล็อก</div>
+      </div>
+      <div style="text-align:center;background:rgba(74,144,217,0.1);border-radius:8px;padding:0.6rem">
+        <div style="font-size:1.2rem">📱</div>
+        <div style="font-size:0.75rem;color:#6BAAFF">Portrait mode</div>
+        <div style="font-size:0.8rem">⭐ สวยมาก</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#8B2A2A,#3D0000)">🧱</div>
+      <div>
+        <div class="card-title">กำแพงเมืองโบราณริมแม่น้ำปิง</div>
+        <div class="card-subtitle">แสงบ่ายและพระอาทิตย์ตก · สวยมาก</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">กำแพงศิลาแลงโบราณริมฝั่งแม่น้ำปิง ช่วงพระอาทิตย์ตก (17:30–18:30) แสงสีทองตกกระทบกำแพง สะท้อนน้ำ ได้ภาพโทนส้มทองสวยมาก เด็กๆ วิ่งเล่นบริเวณเชิงกำแพงได้อย่างปลอดภัย</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.6rem;margin-top:0.8rem">
+      <div style="text-align:center;background:rgba(139,42,42,0.1);border-radius:8px;padding:0.6rem">
+        <div style="font-size:1.2rem">🌇</div>
+        <div style="font-size:0.75rem;color:#FF9B6B">เวลาที่ดี</div>
+        <div style="font-size:0.8rem">17:30–18:30</div>
+      </div>
+      <div style="text-align:center;background:rgba(139,42,42,0.1);border-radius:8px;padding:0.6rem">
+        <div style="font-size:1.2rem">🎨</div>
+        <div style="font-size:0.75rem;color:#FF9B6B">โทนสี</div>
+        <div style="font-size:0.8rem">Golden Hour</div>
+      </div>
+      <div style="text-align:center;background:rgba(139,42,42,0.1);border-radius:8px;padding:0.6rem">
+        <div style="font-size:1.2rem">👨‍👩‍👧</div>
+        <div style="font-size:0.75rem;color:#FF9B6B">ครอบครัว</div>
+        <div style="font-size:0.8rem">⭐⭐⭐</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#2D7A3A,#0A3A14)">🌿</div>
+      <div>
+        <div class="card-title">ทุ่งนาเขียวริมถนน ทล.101</div>
+        <div class="card-subtitle">ระหว่างเดินทาง · ฤดูฝน–ต้นหนาว</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">ช่วงฤดูฝนถึงต้นหนาว (ส.ค.–พ.ย.) ทุ่งนาสองข้างทางเขียวสด จอดรถริมทางหลวงแล้วเดินเข้าไปถ่ายรูปในนาข้าวได้เลย ภาพเด็กๆ ในนาข้าวเขียวชอุ่มจะน่ารักมาก ท้องฟ้าสวยในช่วงนี้ด้วย</p>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🌧️ ส.ค.–พ.ย.</span>
+      <span class="badge badge-green">🚗 หยุดข้างทาง</span>
+      <span class="badge badge-blue">👶 เด็กน่ารักมาก</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:linear-gradient(135deg,#C9A84C,#6B4C10)">⛩️</div>
+      <div>
+        <div class="card-title">วัดพระธาตุ — เจดีย์ทรงระฆัง</div>
+        <div class="card-subtitle">ในอุทยาน · แสงเช้าและพลบค่ำ</div>
+      </div>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.7;color:rgba(245,236,215,0.8)">เจดีย์ทรงระฆังโบราณสูงตระหง่าน ยืนถ่ายรูปให้เห็นฐานถึงยอดได้ภาพงามมาก ช่วงเช้าหมอกบางๆ ยิ่งสร้างบรรยากาศน่าอัศจรรย์ เหมาะสำหรับถ่ายภาพสไตล์สำรวจโลกกับลูกๆ</p>
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem">
+      <span class="badge badge-gold">🌫️ หมอกตอนเช้า</span>
+      <span class="badge badge-green">📷 ถ่ายง่าย</span>
+      <span class="badge badge-blue">👨‍👩‍👧 ครอบครัว</span>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section" id="tips">
+  <h2 class="section-title">เคล็ดลับเที่ยวสมาร์ท</h2>
+  <div class="section-divider"></div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem">🕐 ช่วงเวลาที่ดีที่สุด</div>
+    <div class="highlight-strip" style="margin-bottom:0.8rem">
+      <div class="highlight-icon">☀️</div>
+      <div class="highlight-text"><strong style="color:var(--gold-light)">พ.ย. – ก.พ.</strong> อากาศเย็นสบาย เหมาะกับอุทยานประวัติศาสตร์ ท้องฟ้าใส ถ่ายรูปสวย</div>
+    </div>
+    <div class="highlight-strip" style="margin-bottom:0.8rem">
+      <div class="highlight-icon">🌧️</div>
+      <div class="highlight-text"><strong style="color:#6BAAFF">มิ.ย. – ต.ค.</strong> น้ำตกคลองลานสวยที่สุด น้ำเต็มและแรง แต่ถนนอาจลื่นได้</div>
+    </div>
+    <div class="highlight-strip">
+      <div class="highlight-icon">🌸</div>
+      <div class="highlight-text"><strong style="color:#7EC840">มี.ค. – พ.ค.</strong> อากาศร้อน แต่ไม่ค่อยมีนักท่องเที่ยว เหมาะสำหรับผู้ที่รักความสงบ</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem">💰 ประมาณการค่าใช้จ่าย</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-value" style="font-size:1.1rem">150 บ.</div>
+        <div class="info-label">ค่าเข้าอุทยาน<br>(ชาวไทย)</div>
+      </div>
+      <div class="info-item">
+        <div class="info-value" style="font-size:1.1rem">300 บ.</div>
+        <div class="info-label">ค่าเข้าน้ำตก<br>(ต่อคัน)</div>
+      </div>
+      <div class="info-item">
+        <div class="info-value" style="font-size:1.1rem">200-400 บ.</div>
+        <div class="info-label">อาหาร<br>(ต่อมื้อ)</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>🎯 ประหยัดสุด:</strong> เที่ยวอุทยาน ตอนเช้า + น้ำตกตอนบ่าย ในวันเดียว ประหยัดค่าที่พักและเดินทางได้มาก
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem">🎒 สิ่งที่ควรเตรียม</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ รองเท้าเดินสบาย</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ กันแดด SPF 50+</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ ชุดว่ายน้ำ (น้ำตก)</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ ขวดน้ำดื่ม</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ กล้องถ่ายรูป</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ แผนที่ offline</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ ยากันยุง</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem">✅ เงินสด</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:1rem">📞 ข้อมูลติดต่อสำคัญ</div>
+    <div style="display:flex;flex-direction:column;gap:0.7rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(201,168,76,0.1);padding-bottom:0.7rem">
+        <span style="color:var(--stone)">อุทยานประวัติศาสตร์</span>
+        <a href="tel:+6655854736" style="color:var(--gold-light);text-decoration:none;font-weight:600">055-854-736</a>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(201,168,76,0.1);padding-bottom:0.7rem">
+        <span style="color:var(--stone)">น้ำตกคลองลาน</span>
+        <a href="tel:+66884079915" style="color:var(--gold-light);text-decoration:none;font-weight:600">088-407-9915</a>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="color:var(--stone)">ท่องเที่ยวจังหวัด TAT</span>
+        <span style="color:var(--gold-light);font-weight:600">1672</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Fruit calendar
+const fruitCalData = [
+  { name: '🥭 มะม่วง', months: [0,0,1,2,2,0,0,0,0,0,0,0] },
+  { name: '🍌 กล้วยน้ำว้า', months: [1,1,1,1,1,1,1,1,1,1,1,1] },
+  { name: '🍈 ฝรั่งกิมจู', months: [2,2,0,0,0,0,0,0,0,1,1,2] },
+  { name: '🍇 ลองกอง', months: [0,0,0,0,0,0,1,2,2,1,0,0] },
+  { name: '🍍 สับปะรด', months: [0,0,1,2,2,1,0,0,0,0,0,0] },
+  { name: '🌴 มะพร้าวน้ำหอม', months: [1,1,1,1,1,1,1,1,1,1,1,1] },
+  { name: '🍊 ส้มเขียวหวาน', months: [2,2,0,0,0,0,0,0,0,0,1,2] },
+];
+const calBody = document.getElementById('fruitCalBody');
+if(calBody) {
+  fruitCalData.forEach(f => {
+    const tr = document.createElement('tr');
+    let cells = `<td style="padding:0.5rem 0.3rem;color:var(--sand);font-size:0.85rem;white-space:nowrap">${f.name}</td>`;
+    f.months.forEach(v => {
+      if(v===2) cells += `<td style="text-align:center;padding:0.4rem 0.1rem;font-size:0.9rem">⭐</td>`;
+      else if(v===1) cells += `<td style="text-align:center;padding:0.4rem 0.1rem;font-size:0.9rem">🟩</td>`;
+      else cells += `<td style="text-align:center;padding:0.4rem 0.1rem;color:var(--stone);font-size:0.75rem">—</td>`;
+    });
+    tr.innerHTML = cells;
+    calBody.appendChild(tr);
+  });
+}
+
+function filterSeason(season, btn) {
+  document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.food-card').forEach(card => {
+    const s = card.dataset.season;
+    if(season === 'all' || s === 'all' || s === season) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// Generate particles
+const hero = document.querySelector('.hero');
+for(let i=0;i<20;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random()*4+2;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*8+6}s;
+    animation-delay:${Math.random()*6}s;
+  `;
+  hero.appendChild(p);
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelector('.nav').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+const routeData = {
+  bangkok: {
+    name: 'กรุงเทพฯ', dist: 340, driveTime: 280,
+    via: 'ทางหลวง 1 (พหลโยธิน) → ถนนเอเชีย 1 → ทล.101',
+    stopMid: 'พักที่ปั๊ม/ร้านอาหาร จ.นครสวรรค์ (กม.220)'
+  },
+  chiangmai: {
+    name: 'เชียงใหม่', dist: 280, driveTime: 240,
+    via: 'ทางหลวง 11 → ทล.101 ผ่านสุโขทัย',
+    stopMid: 'แวะพักที่ จ.สุโขทัย (กม.180)'
+  },
+  phitsanulok: {
+    name: 'พิษณุโลก', dist: 100, driveTime: 75,
+    via: 'ทางหลวง 12 → ทล.101',
+    stopMid: null
+  },
+  sukhothai: {
+    name: 'สุโขทัย', dist: 80, driveTime: 60,
+    via: 'ทล.101 ตรงมายัง จ.กำแพงเพชร',
+    stopMid: null
+  },
+  tak: {
+    name: 'ตาก', dist: 70, driveTime: 55,
+    via: 'ทล.1 → ทล.101',
+    stopMid: null
+  },
+  nakhonsawan: {
+    name: 'นครสวรรค์', dist: 100, driveTime: 80,
+    via: 'ทล.1 (พหลโยธิน) มุ่งเหนือ → ทล.101',
+    stopMid: null
+  }
+};
+
+function addMinutes(timeStr, mins) {
+  const [h,m] = timeStr.split(':').map(Number);
+  const total = h*60+m+mins;
+  const nh = Math.floor(total/60)%24;
+  const nm = total%60;
+  return `${String(nh).padStart(2,'0')}:${String(nm).padStart(2,'0')}`;
+}
+
+function calculateRoute() {
+  const start = document.getElementById('startCity').value;
+  const vehicle = document.getElementById('vehicle').value;
+  const startTime = document.getElementById('startTime').value;
+  const tripType = document.getElementById('tripType').value;
+  const rd = routeData[start];
+
+  let driveMult = vehicle==='bus' ? 1.3 : vehicle==='motorcycle' ? 1.1 : 1;
+  const driveMin = Math.round(rd.driveTime * driveMult);
+  const totalKm = rd.dist;
+
+  const arriveKP = addMinutes(startTime, driveMin);
+
+  // Decide order based on tripType
+  let order = tripType === 'nature' ? ['waterfall','historical'] : ['historical','waterfall'];
+
+  let items = [];
+  let cursor = arriveKP;
+
+  items.push({ type:'start', time: startTime, place: rd.name, detail: `ออกเดินทาง | ${rd.via}` });
+
+  if(rd.stopMid) {
+    const stopTime = addMinutes(startTime, Math.round(driveMin*0.6));
+    items.push({ type:'stop', time: stopTime, place: '🚏 จุดแวะพักกลางทาง', detail: rd.stopMid + ' · แนะนำแวะ 20–30 นาที' });
+  }
+
+  items.push({ type:'arrive', time: cursor, place: '🏙️ ถึงกำแพงเพชร', detail: 'แวะร้านอาหารเช้า / ซื้อน้ำและของขบเคี้ยว' });
+  cursor = addMinutes(cursor, 30);
+
+  if(order[0]==='historical') {
+    items.push({ type:'dest', time: cursor, place: '🏛️ อุทยานประวัติศาสตร์กำแพงเพชร', detail: 'ชมวิหารและพระพุทธรูปโบราณ ขับรถตามเส้นทางเหลือง | 3–4 ชั่วโมง' });
+    cursor = addMinutes(cursor, 210);
+    items.push({ type:'stop', time: cursor, place: '☕ พักกลางวัน', detail: 'Whats Your Name Cafe หรือร้านอาหารใกล้อุทยาน · แนะนำ 45–60 นาที' });
+    cursor = addMinutes(cursor, 60);
+    items.push({ type:'dest', time: cursor, place: '🌊 น้ำตกคลองลาน', detail: 'เดินทาง ~1.5 ชม. จากเมือง | สนุกกับน้ำตก 2–3 ชั่วโมง' });
+    cursor = addMinutes(cursor, 90 + 150);
+  } else {
+    items.push({ type:'dest', time: cursor, place: '🌊 น้ำตกคลองลาน', detail: 'ไปแต่เช้าก่อนนักท่องเที่ยวเยอะ | 2–3 ชั่วโมง' });
+    cursor = addMinutes(cursor, 150);
+    items.push({ type:'stop', time: cursor, place: '☕ พักกลางวัน', detail: 'ร้านอาหารในอำเภอคลองลาน · แนะนำ 45–60 นาที' });
+    cursor = addMinutes(cursor, 60);
+    items.push({ type:'dest', time: cursor, place: '🏛️ อุทยานประวัติศาสตร์กำแพงเพชร', detail: 'ชมช่วงบ่ายแสงแดดนุ่มนวล เหมาะถ่ายรูป | 3–4 ชั่วโมง' });
+    cursor = addMinutes(cursor, 210);
+  }
+
+  if(tripType === 'daytrip' || tripType === 'historical' || tripType === 'nature') {
+    items.push({ type:'stop', time: cursor, place: '🌅 พักเย็น', detail: 'โรงนาคาเฟ่ กำแพงเพชร — อาหารเย็น บรรยากาศดี มีดนตรีสด' });
+    cursor = addMinutes(cursor, 90);
+    items.push({ type:'end', time: cursor, place: `🏠 เดินทางกลับ ${rd.name}`, detail: `ใช้เวลา ~${driveMin} นาที | ${rd.via}` });
+  } else {
+    items.push({ type:'stop', time: cursor, place: '🏨 เช็คอินที่พัก กำแพงเพชร', detail: 'พักค้างคืน พักผ่อนและสำรวจตลาดคืน' });
+  }
+
+  const totalHours = order.length>0 ? (driveMin*2+210+150+60)/60 : 0;
+
+  // Render stats
+  document.getElementById('statsRow').innerHTML = `
+    <div><div class="stat-num">${totalKm} กม.</div><div class="stat-lbl">ระยะทางรวม (ไป-กลับ)</div></div>
+    <div><div class="stat-num">${driveMin} น.</div><div class="stat-lbl">เวลาขับรถ (เที่ยวเดียว)</div></div>
+    <div><div class="stat-num">2</div><div class="stat-lbl">สถานที่หลัก</div></div>
+  `;
+
+  // Render timeline
+  const tlHTML = items.map(it => `
+    <div class="timeline-item">
+      <div class="timeline-dot ${it.type==='stop'?'stop':it.type==='dest'?'dest':''}">
+        ${it.type==='dest'?'★':it.type==='stop'?'●':'○'}
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-time">${it.time} น.</div>
+        <div class="timeline-place">${it.place}</div>
+        <div class="timeline-detail">${it.detail}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('timeline').innerHTML = tlHTML;
+
+  // Tips
+  document.getElementById('routeTips').innerHTML = `
+    <div class="card-title" style="margin-bottom:0.8rem">🧭 เส้นทางที่แนะนำ</div>
+    <p style="font-size:0.9rem;color:rgba(245,236,215,0.8);line-height:1.7">${rd.via}</p>
+    <div class="tip-box">
+      <strong>💡 เคล็ดลับสำหรับนักเดินทางจาก ${rd.name}:</strong> ${
+        rd.dist > 200
+          ? 'เส้นทางไกล แนะนำออกเดินทางแต่เช้าตรู่เพื่อหลีกเลี่ยงรถติดและมีเวลาท่องเที่ยวเพิ่มขึ้น'
+          : 'ระยะทางไม่ไกลมาก สามารถออกเดินทางได้ตั้งแต่ช่วงเช้าและเที่ยวได้สบาย ๆ ตลอดวัน'
+      }
+    </div>
+  `;
+
+  document.getElementById('routeResult').classList.add('show');
+  document.getElementById('routeResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
